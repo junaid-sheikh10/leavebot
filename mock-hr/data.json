@@ -1,0 +1,223 @@
+{
+  "_note": "All data is fake.",
+  "User": [
+    {
+      "userId": "E1001",
+      "firstName": "Anna",
+      "lastName": "Becker",
+      "country": "DE",
+      "department": "Engineering"
+    },
+    {
+      "userId": "E1002",
+      "firstName": "Ben",
+      "lastName": "Carter",
+      "country": "GB",
+      "department": "Sales"
+    },
+    {
+      "userId": "E1003",
+      "firstName": "Chloe",
+      "lastName": "Dubois",
+      "country": "FR",
+      "department": "Finance"
+    },
+    {
+      "userId": "E1004",
+      "firstName": "David",
+      "lastName": "Evans",
+      "country": "GB",
+      "department": "Engineering"
+    },
+    {
+      "userId": "E1005",
+      "firstName": "Elif",
+      "lastName": "Kaya",
+      "country": "DE",
+      "department": "HR"
+    },
+    {
+      "userId": "E1006",
+      "firstName": "Farah",
+      "lastName": "Khan",
+      "country": "PK",
+      "department": "Engineering"
+    },
+    {
+      "userId": "E1007",
+      "firstName": "George",
+      "lastName": "Lopez",
+      "country": "ES",
+      "department": "Support"
+    },
+    {
+      "userId": "E1008",
+      "firstName": "Hina",
+      "lastName": "Malik",
+      "country": "PK",
+      "department": "Sales"
+    },
+    {
+      "userId": "E1009",
+      "firstName": "Ivan",
+      "lastName": "Novak",
+      "country": "DE",
+      "department": "Finance"
+    },
+    {
+      "userId": "E1010",
+      "firstName": "Julia",
+      "lastName": "Rossi",
+      "country": "IT",
+      "department": "Engineering"
+    },
+    {
+      "userId": "E1011",
+      "firstName": "Karan",
+      "lastName": "Singh",
+      "country": "IN",
+      "department": "Support"
+    },
+    {
+      "userId": "E1012",
+      "firstName": "Lena",
+      "lastName": "Weber",
+      "country": "DE",
+      "department": "Engineering"
+    }
+  ],
+  "EmpTimeAccountBalance": [
+    {
+      "userId": "E1001",
+      "timeAccountType": "VACATION",
+      "balance": 8,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1001",
+      "timeAccountType": "SICK",
+      "balance": 10,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1002",
+      "timeAccountType": "VACATION",
+      "balance": 12.5,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1002",
+      "timeAccountType": "SICK",
+      "balance": 10,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1003",
+      "timeAccountType": "VACATION",
+      "balance": 3,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1003",
+      "timeAccountType": "SICK",
+      "balance": 7,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1004",
+      "timeAccountType": "VACATION",
+      "balance": 20,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1004",
+      "timeAccountType": "SICK",
+      "balance": 10,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1005",
+      "timeAccountType": "VACATION",
+      "balance": 0,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1005",
+      "timeAccountType": "SICK",
+      "balance": 4,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1006",
+      "timeAccountType": "VACATION",
+      "balance": 15,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1006",
+      "timeAccountType": "SICK",
+      "balance": 10,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1007",
+      "timeAccountType": "VACATION",
+      "balance": 6.5,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1007",
+      "timeAccountType": "SICK",
+      "balance": 9,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1008",
+      "timeAccountType": "VACATION",
+      "balance": 10,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1008",
+      "timeAccountType": "SICK",
+      "balance": 10,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1009",
+      "timeAccountType": "VACATION",
+      "balance": 25,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1009",
+      "timeAccountType": "SICK",
+      "balance": 10,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1010",
+      "timeAccountType": "VACATION",
+      "balance": 1,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1010",
+      "timeAccountType": "SICK",
+      "balance": 2,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1011",
+      "timeAccountType": "VACATION",
+      "balance": 18,
+      "unit": "DAYS"
+    },
+    {
+      "userId": "E1011",
+      "timeAccountType": "SICK",
+      "balance": 10,
+      "unit": "DAYS"
+    }
+  ]
+}
