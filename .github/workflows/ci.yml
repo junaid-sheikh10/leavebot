@@ -1,0 +1,54 @@
+# CI = Continuous Integration: every change is checked automatically by a fresh machine.
+# This file is read by GitHub Actions. GitHub runs it on its own servers ("runners").
+
+name: CI
+
+# WHEN to run: on every pull request, and on every push to main (after a merge).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# If you push again to the same branch while a run is still going, cancel the old run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Least privilege: this workflow may only read the code, nothing else.
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, types, tests, build
+    runs-on: ubuntu-latest # a brand-new Linux machine for every run
+    timeout-minutes: 10 # kill a stuck run instead of waiting for hours
+
+    steps:
+      # 1. Download the repository's code onto the runner.
+      - uses: actions/checkout@v5
+
+      # 2. Install Node 22, and cache npm's download folder between runs (faster installs).
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      # 3. Install exactly the versions in package-lock.json (npm ci never changes the lock file).
+      - run: npm ci
+
+      # 4-8. The same checks you can run locally. Any failure stops the job and marks it red.
+      - name: Formatting
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
