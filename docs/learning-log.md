@@ -22,6 +22,17 @@ For troubleshooting drills use: symptom / where I looked / cause / fix / prevent
 **What broke**
 
 - TypeScript 6 rejected `moduleResolution: node10` as deprecated. Switched to `nodenext`.
+- **Bug found by accident:** started a second server on port 3000 while `npm run dev` was
+  already using it.
+  - Symptom: it logged "server started", then exited silently. Requests were still answered,
+    by the _other_ server.
+  - Where I looked: the log had no request lines; `ss -ltnp | grep 3000` showed the dev server
+    owned the port.
+  - Cause: in Express 5, `app.listen`'s callback also runs on failure, with the error, and the
+    code ignored it.
+  - Fix: check `err` in the callback, log `fatal`, exit 1.
+  - Prevention: never log success without checking for an error. A response proves only that
+    _something_ answered, not that it was your process.
 
 **Questions to answer without notes**
 

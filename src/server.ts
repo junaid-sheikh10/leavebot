@@ -18,7 +18,13 @@ function main() {
   const logger = createLogger(config.LOG_LEVEL);
   const app = createApp({ logger });
 
-  const server = app.listen(config.PORT, () => {
+  // In Express 5 this callback also runs when listening fails (e.g. the port is
+  // already in use), with the error as its argument. Check it before saying "started".
+  const server = app.listen(config.PORT, (err?: Error) => {
+    if (err) {
+      logger.fatal({ err, port: config.PORT }, 'could not start server');
+      process.exit(1);
+    }
     logger.info({ port: config.PORT, env: config.NODE_ENV }, 'server started');
   });
 
