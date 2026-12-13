@@ -1,0 +1,40 @@
+# Learning log
+
+One entry per stage: what the aim was, what I built, what broke, what I learned.
+For troubleshooting drills use: symptom / where I looked / cause / fix / prevention.
+
+---
+
+## Stage 1: API skeleton
+
+**Aim:** a small service that starts safely, tells you whether it is healthy, and writes logs you can search.
+
+**Built**
+
+- `src/config.ts`: env vars validated with zod; the app exits at startup if one is wrong.
+- `src/middleware/requestId.ts`: every request gets an ID, sent back in `x-request-id`.
+- `src/lib/logger.ts` + pino-http: one JSON log line per request, with redaction.
+- `src/routes/health.ts`: `/health` (liveness) and `/ready` (readiness, with pluggable checks).
+- `src/app.ts` vs `src/server.ts`: building the app is separate from listening on a port, so tests need no port.
+- Graceful shutdown on SIGTERM.
+- 11 unit tests (Vitest + Supertest).
+
+**What broke**
+
+- TypeScript 6 rejected `moduleResolution: node10` as deprecated. Switched to `nodenext`.
+
+**Questions to answer without notes**
+
+1. Why does `/health` not check the database, but `/ready` does?
+2. What happens if `PORT=abc`, and why is that better than crashing later?
+3. How would you find every log line for one failing request?
+4. Why does `createApp` take the logger as a parameter?
+5. What does a container host send before it kills the process, and what do we do with it?
+
+**Changes to the README plan** (agreed before starting)
+
+- Basic JWT auth moves before threads; Stage 8 hardens it.
+- Rate limiter, LRU cache and template filler are built when first needed; Stage 10 becomes Big O notes.
+- `/ready` gains a check per dependency as it arrives.
+- Basic metrics early; traces and Grafana in Stage 7.
+- Repo is public, so branch protection is free.
