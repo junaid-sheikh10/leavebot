@@ -13,7 +13,7 @@ export function healthRouter(checks: ReadinessCheck[] = []) {
   // Liveness: is the process running? Never checks dependencies, so a slow
   // database never makes the orchestrator restart a healthy process.
   router.get('/health', (_req, res) => {
-    res.json({ status: 'ok' });
+    res.json({ status: 'healthy' });
   });
 
   // Readiness: should traffic be sent here? 503 tells a load balancer "not yet".
