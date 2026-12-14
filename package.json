@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "mock-hr": "tsx watch --env-file=.env mock-hr/server.ts | pino-pretty"
+    "mock-hr": "tsx watch --env-file=.env mock-hr/server.ts | pino-pretty",
+    "hr:try": "tsx --env-file=.env scripts/try-hr.ts"
   },
   "author": "",
   "license": "UNLICENSED",

@@ -81,3 +81,48 @@ request and a green check.
 3. What exactly stops me from pushing straight to `main`?
 4. The failing test was in `tests/`, but the bug was in `src/`. How do you get from one to the other?
 5. What is the difference between the SSH private key and public key, and which one is on GitHub?
+
+---
+
+## Stage 3: Integration with a mock HR service (in progress)
+
+**Aim:** call another system safely. Other systems are slow, down, paginated, or change their
+data without telling you. The client must survive all of that and fail clearly when it can't.
+
+### 3a. Mock HR service (`mock-hr/`)
+
+- OData v2 style: `$filter`, `$select`, `$top`, `$skip`, server paging with `__next`.
+- Bearer token required (a static API key, identifying the _app_, not a person).
+- Drill switches at runtime: `delayMs`, `failRate`, `renameBalanceTo`, `pageSize`.
+
+### 3b. HR client (`src/services/hrClient.ts`, `src/lib/retry.ts`)
+
+- **Timeout** per attempt (`HR_TIMEOUT_MS`), so a slow HR can't hang a request forever.
+- **Retries with exponential backoff and jitter** (`HR_RETRIES`), only for errors that might
+  go away: timeouts, connection failures, 5xx, 429. Never for a wrong token or a bad request.
+- **One error class per kind of failure:** unavailable, auth, not found, bad request, contract.
+- **Contract check with zod:** a renamed field fails loudly, naming the field, instead of
+  silently producing an empty answer.
+- **Paging:** follows `__next` until the end, with a page limit, and never to another server
+  (it would receive our token).
+- **OData injection:** user values are quoted with `''` escaping.
+- **Request ID** sent to HR, so both services' logs share one ID.
+- `/ready` now has an `hr` check (one quick call, no retries).
+
+**Observed during testing**
+
+- With HR delayed 3 s and a 2 s timeout, the call failed after **6.3 s**, not 2 s:
+  3 attempts × 2 s + backoff. Worst-case time = (retries + 1) × timeout + waits.
+  Retrying a _slow_ service can make things worse. To revisit in Stage 4: an overall deadline.
+- `getLeaveFacts` makes 2 calls in parallel, so with HR failing there were 4 retry log lines
+  (2 per call), not 2.
+- Mistake in my own test: stopping `npx tsx ...` left its child `node` process running, so the
+  "stopped" HR kept answering. Check the port (`ss -ltnp | grep 4100`), not your assumptions.
+
+**Questions to answer without notes**
+
+1. Why retry a 503 but not a 401?
+2. What is jitter for? What happens without it when HR comes back after an outage?
+3. HR renames `balance`. What does the user see, and what do the logs say?
+4. Why must the client refuse a `__next` link to another server?
+5. With `HR_TIMEOUT_MS=2000` and `HR_RETRIES=2`, what is the longest a user can wait?
