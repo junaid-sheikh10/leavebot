@@ -1,6 +1,7 @@
 import { createApp } from './app';
 import { ConfigError, loadConfig } from './config';
 import { createLogger } from './lib/logger';
+import { createHrClient } from './services/hrClient';
 
 function main() {
   let config;
@@ -16,7 +17,17 @@ function main() {
   }
 
   const logger = createLogger(config.LOG_LEVEL);
-  const app = createApp({ logger });
+  const hr = createHrClient({
+    baseUrl: config.HR_BASE_URL,
+    token: config.HR_TOKEN,
+    timeoutMs: config.HR_TIMEOUT_MS,
+    retries: config.HR_RETRIES,
+    logger,
+  });
+  const app = createApp({
+    logger,
+    readinessChecks: [{ name: 'hr', check: () => hr.ping() }],
+  });
 
   // In Express 5 this callback also runs when listening fails (e.g. the port is
   // already in use), with the error as its argument. Check it before saying "started".

@@ -14,5 +14,5 @@
     "sourceMap": true,
     "types": ["node"]
   },
-  "include": ["src", "tests", "mock-hr"]
+  "include": ["src", "tests", "mock-hr", "scripts"]
 }
