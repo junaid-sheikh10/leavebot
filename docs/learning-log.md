@@ -84,7 +84,7 @@ request and a green check.
 
 ---
 
-## Stage 3: Integration with a mock HR service (in progress)
+## Stage 3: Integration with a mock HR service
 
 **Aim:** call another system safely. Other systems are slow, down, paginated, or change their
 data without telling you. The client must survive all of that and fail clearly when it can't.
@@ -126,6 +126,41 @@ data without telling you. The client must survive all of that and fail clearly w
 3. HR renames `balance`. What does the user see, and what do the logs say?
 4. Why must the client refuse a `__next` link to another server?
 5. With `HR_TIMEOUT_MS=2000` and `HR_RETRIES=2`, what is the longest a user can wait?
+
+### 3c. Docker Compose and integration tests
+
+- `mock-hr/Dockerfile`: **multi-stage** image. The build stage compiles TypeScript; the runtime
+  stage has only Node, production packages and the `.js` files, and runs as user `node`.
+- `docker-compose.yml`: `docker compose up -d --build --wait` starts the mock HR container with a
+  **healthcheck**; `--wait` returns only when it is healthy.
+- `tests/integration/`: the real HR client against the real container over HTTP, flipping its
+  drill switches through the admin API. `npm test` = unit only; `npm run test:integration`.
+- CI has a second job, **Integration tests**, which starts Compose on GitHub's machine, runs the
+  tests, prints container logs on failure, and always cleans up.
+
+**Unit vs integration tests**
+
+|              | Unit                | Integration                                            |
+| ------------ | ------------------- | ------------------------------------------------------ |
+| Dependencies | Faked or in-process | Real services (containers), real network               |
+| Speed        | Milliseconds        | Seconds (plus image build)                             |
+| Catches      | Logic bugs          | Wiring: images, config, ports, network, real protocols |
+| Runs         | Anywhere, no setup  | Needs Docker and services started                      |
+
+**Observed**
+
+- First image build took about 80 s; rebuilds are fast because Docker caches each step
+  (that's why `package.json` is copied before the code).
+- Mistake in my own CI simulation: copying uncommitted changes into a clone dropped files, so the
+  clone lacked the new script. Fix: commit, then clone the exact commit. Test what you ship.
+
+**Questions to answer without notes (3c)**
+
+1. Image vs container: what's the difference?
+2. Why two stages in the Dockerfile?
+3. What does `'4000:4000'` mean in `docker-compose.yml`?
+4. Why does CI wait for "healthy" instead of just "started"?
+5. Why reset the fault switches after every integration test?
 
 ---
 
