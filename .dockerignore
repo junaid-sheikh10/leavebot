@@ -1,0 +1,11 @@
+# Files Docker never copies into an image: faster builds, and no secrets inside images.
+node_modules
+dist
+build
+coverage
+.git
+.github
+.vscode
+.env
+*.log
+docs

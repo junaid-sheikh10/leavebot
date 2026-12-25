@@ -10,10 +10,11 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "vitest run tests/unit",
+    "test:watch": "vitest tests/unit",
     "mock-hr": "tsx watch --env-file=.env mock-hr/server.ts | pino-pretty",
-    "hr:try": "tsx --env-file=.env scripts/try-hr.ts"
+    "hr:try": "tsx --env-file=.env scripts/try-hr.ts",
+    "test:integration": "vitest run tests/integration"
   },
   "author": "",
   "license": "UNLICENSED",

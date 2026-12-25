@@ -52,3 +52,39 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  # A second job. Jobs run in parallel on separate machines, so a slow integration
+  # run doesn't delay the quick checks above. Each job shows up as its own check on the PR.
+  integration:
+    name: Integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Build the mock HR image and start it. --wait blocks until its healthcheck
+      # says "healthy", so the tests never start against a half-started service.
+      - name: Start services (Docker Compose)
+        run: docker compose up -d --build --wait
+
+      - name: Integration tests
+        run: npm run test:integration
+
+      # Only when something failed: print the containers' logs into the CI output,
+      # because the machine (and its containers) is thrown away after the run.
+      - name: Service logs (on failure)
+        if: failure()
+        run: docker compose logs
+
+      # Always clean up, even after a failure.
+      - name: Stop services
+        if: always()
+        run: docker compose down

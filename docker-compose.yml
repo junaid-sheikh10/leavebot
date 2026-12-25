@@ -1,0 +1,30 @@
+# Docker Compose starts several containers together, with one command:
+#   docker compose up -d --build     start everything (and rebuild changed images)
+#   docker compose ps                what's running, and is it healthy?
+#   docker compose logs -f mock-hr   follow one service's logs
+#   docker compose down              stop and remove everything
+#
+# Later stages add Postgres, Jaeger, Prometheus and Grafana here.
+
+services:
+  mock-hr:
+    build:
+      context: . # send the whole repo (minus .dockerignore) to the build
+      dockerfile: mock-hr/Dockerfile
+    image: leavebot-mock-hr:local
+    ports:
+      - '4000:4000' # "port on your laptop : port inside the container"
+    environment:
+      # ${VAR:-default}: take VAR from your shell or .env, else use the default.
+      MOCK_HR_TOKEN: ${MOCK_HR_TOKEN:-dev-token-change-me}
+      MOCK_HR_PORT: 4000
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    # Compose asks this every few seconds. "healthy" = the app inside really answers,
+    # not just "the container process exists".
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://localhost:4000/health']
+      interval: 5s
+      timeout: 2s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
